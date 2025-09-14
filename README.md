@@ -7,7 +7,7 @@ A classy, simple, multi-tenant personal website platform built with Next.js 15 A
 - **Multi-tenant architecture** - Resolve tenants by subdomain or URL parameter
 - **Modern stack** - Next.js 15, React 19, TypeScript, Tailwind CSS, shadcn/ui
 - **Cloudflare integration** - Pages, Workers KV, D1 SQL, Queues, Hyperdrive
-- **Content management** - MDX with Contentlayer for blog posts
+- **Content management** - Native MDX support for blog posts
 - **SEO optimized** - Metadata API, OpenGraph, sitemaps, RSS feeds
 - **Accessible** - WCAG AA compliance, keyboard navigation, screen reader support
 - **Performance focused** - Lighthouse score ≥95
@@ -130,7 +130,7 @@ No code changes required!
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS + shadcn/ui
 - **Animation**: Framer Motion
-- **Content**: MDX with Contentlayer
+- **Content**: Native MDX support
 - **Database**: Cloudflare D1 (SQLite)
 - **Storage**: Cloudflare KV
 - **Queue**: Cloudflare Queues

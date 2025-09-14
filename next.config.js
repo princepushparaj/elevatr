@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
-const { withContentlayer } = require('next-contentlayer2')
-
 const nextConfig = {
+  pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
   images: {
     formats: ['image/avif', 'image/webp'],
   },
@@ -52,4 +51,4 @@ const nextConfig = {
   },
 }
 
-module.exports = withContentlayer(nextConfig)
+module.exports = nextConfig

@@ -23,42 +23,54 @@ const mockPosts = [
 
 export default function BlogPage() {
   return (
-    <div className="container mx-auto px-4 py-16">
-      <div className="max-w-4xl">
-        <h1 className="mb-8 text-4xl font-bold tracking-tight">Blog</h1>
-        <p className="mb-12 text-lg text-muted-foreground">
-          Thoughts, tutorials, and insights on web development and technology.
-        </p>
-        
-        <div className="space-y-8">
-          {mockPosts.map((post) => (
-            <article key={post.id} className="border-b pb-8 last:border-b-0">
-              <div className="flex flex-col space-y-2">
-                <time className="text-sm text-muted-foreground">
-                  {formatDate(post.published_at)}
-                </time>
-                <h2 className="text-2xl font-bold">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
+      <div className="container mx-auto px-4 py-20">
+        <div className="mx-auto max-w-4xl">
+          <div className="mb-12 text-center">
+            <h1 className="mb-4 text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Blog
+            </h1>
+            <p className="text-xl text-slate-600 dark:text-slate-300">
+              Thoughts, tutorials, and insights on web development and technology.
+            </p>
+          </div>
+          
+          <div className="space-y-8">
+            {mockPosts.map((post) => (
+              <article key={post.id} className="rounded-2xl bg-white p-8 shadow-sm transition-all hover:shadow-md dark:bg-slate-800">
+                <div className="flex flex-col space-y-4">
+                  <time className="text-sm font-medium text-primary">
+                    {formatDate(post.published_at)}
+                  </time>
+                  <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="hover:text-primary transition-colors"
+                    >
+                      {post.title}
+                    </Link>
+                  </h2>
+                  <p className="text-lg text-slate-600 dark:text-slate-300">{post.excerpt}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {post.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="hover:text-primary transition-colors"
+                    className="inline-flex items-center font-medium text-primary hover:text-primary/80"
                   >
-                    {post.title}
+                    Read more →
                   </Link>
-                </h2>
-                <p className="text-muted-foreground">{post.excerpt}</p>
-                <div className="flex flex-wrap gap-2">
-                  {post.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-flex items-center rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground"
-                    >
-                      {tag}
-                    </span>
-                  ))}
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </div>
